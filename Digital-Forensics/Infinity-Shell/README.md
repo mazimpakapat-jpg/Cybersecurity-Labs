@@ -12,9 +12,6 @@ Identify suspicious files within the web server directory.
 Investigate evidence of an implanted web shell.
 Analyse web server logs to identify malicious activity.
 Identify commands executed by the attacker.
-Extract relevant Indicators of Compromise (IOCs).
-Reconstruct the attack timeline.
-Recommend appropriate detection and mitigation strategies.
 
 # Lab environment
 
@@ -37,4 +34,12 @@ Investigated server-side scripts and file modifications to identify potential we
 Examine web server logs to identify suspicious potential command execution. In order to check the command executed on the target through this web shell script, I analyzed logs to find out as follows. Let's go to the log directory of the web server under "cd /var/log/apache2" to find the log file to analyze which is "other_vhosts_access.log.1".
 We can now use cat other_vhosts_access.log.1 | grep 'images.php?query' command to list all commands performed by the attacker on the server. Due to internal IPs visible I won't be able to share the screenshot here.
 
-Interestingly, all the commands performed by the attacker are base64 obfuscated. The first command we decoded with the following command "echo d2hvYW1pCg== | base64 -d" was found to be a discovery command whoami. The next one we decoded using "echo ZWNobyAnVEhNe3N1cDNyXzM0c3lfdzNic2gzbGx9Jwo= | base64 -d" is the actual flag required to complete this room.
+Interestingly, all the commands performed by the attacker are base64 obfuscated. The first command we decoded with the following command "echo encodedvalue | base64 -d" was found to be a discovery command whoami. The next one we decoded using "echo encodedvalue | base64 -d" is the actual flag required to complete this room.
+
+# Conclusion & lessons learned
+
+This investigation helped me understand how an attacker can use an implanted web shell to remotely execute commands on a compromised web server. By examining the web application directory, I identified a suspicious PHP file hidden within an image directory. Further analysis of the Apache access logs allowed me to uncover the attacker's encoded commands and successfully recover the challenge flag.
+
+One of my key takeaways was understanding how attackers use Base64 encoding to obscure malicious commands and how log analysis can help security analysts uncover such activities.
+
+This exercise strengthened my practical skills in Linux, web shell investigation, log analysis, payload decoding and digital forensics. It also highlighted the importance of monitoring unexpected file creation within web directories, validating file uploads and investigating suspicious HTTP requests to detect similar attacks in real-world environments.
