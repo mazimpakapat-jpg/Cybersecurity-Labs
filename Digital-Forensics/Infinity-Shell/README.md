@@ -1,4 +1,4 @@
-# Infinity Shell – Digital Forensics Investigation
+# Web Shell attack investigation
 
 ## Project Overview
 
@@ -29,8 +29,9 @@ OS                           Linux
 2. The investigation begins by examining web server root directory to identify website files and potential malicious scripts.
 3. ls -la /var/www/html/
 4. The CMSSite-master directory is examined to understand the website structure and find out suspicious files.
-5. 
-6. 2. Web Shell Identification
+5. ![Web Application Directory Enumeration](screenshots/web-directory-enumeration.png)
+6. 
+7. 2. Web Shell Identification
 Investigated server-side scripts and file modifications to identify potential web shells.
 
 3. Log Analysis
